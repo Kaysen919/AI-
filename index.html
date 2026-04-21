@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>销售总监情景训练中心 - 美年大健康</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+        
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Scene Selection */
+        .scene-selection {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .scene-category {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .category-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .category-icon.emotion { background: #fef3c7; }
+        .category-icon.behavior { background: #dbeafe; }
+        .category-icon.b端 { background: #dcfce7; }
+        .category-icon.c端 { background: #f3e8ff; }
+        
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .scene-card {
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .scene-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        
+        .scene-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.05));
+        }
+        
+        .scene-level {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .level-1 { background: #dcfce7; color: #166534; }
+        .level-2 { background: #fef3c7; color: #92400e; }
+        .level-3 { background: #fee2e2; color: #991b1b; }
+        
+        .scene-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--gray-800);
+        }
+        
+        .scene-desc {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+        
+        .scene-tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            margin-top: 0.75rem;
+        }
+        
+        /* Start Button */
+        .start-section {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+        
+        .start-btn:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Simulator View */
+        .simulator {
+            display: none;
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .simulator.active {
+            display: block;
+        }
+        
+        .sim-header {
+            background: linear-gradient(135deg, var(--gray-800), var(--gray-900));
+            color: white;
+            padding: 1.25rem 2rem;
+        }
+        
+        .sim-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sim-header-bottom {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sim-header-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            margin-left: 2rem;
+        }
+        
+        .sim-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .sim-btn-ghost {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .sim-btn-ghost:hover { background: rgba(255,255,255,0.25); }
+        
+        .sim-btn-success {
+            background: #10b981;
+            color: white;
+            border: none;
+        }
+        .sim-btn-success:hover { background: #059669; }
+        
+        .sim-info h2 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .sim-info p {
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+        
+        .sim-timer {
+            text-align: right;
+        }
+        
+        .sim-timer .time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .sim-timer .label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        
+        /* Emotion Indicator */
+        .emotion-bar {
+            padding: 1rem 2rem;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .emotion-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .emotion-track {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .emotion-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease, background 0.3s;
+        }
+        
+        .emotion-stable { background: var(--success); }
+        .emotion-warning { background: var(--warning); }
+        .emotion-danger { background: var(--danger); }
+        
+        .emotion-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .emotion-emoji {
+            font-size: 1.25rem;
+        }
+        
+        /* Chat Area */
+        .chat-area {
+            height: 420px;
+            overflow-y: auto;
+            padding: 1.5rem 2rem;
+            background: var(--gray-50);
+        }
+        
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.system {
+            justify-content: center;
+        }
+        
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+        
+        .message.supervisor .message-avatar {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .message.employee .message-avatar {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .message.system .message-avatar {
+            background: var(--gray-300);
+            color: var(--gray-600);
+            font-size: 0.75rem;
+        }
+        
+        .message-content {
+            max-width: 75%;
+        }
+        
+        .message.supervisor .message-content {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 16px 16px 16px 4px;
+        }
+        
+        .message.employee .message-content {
+            background: white;
+            color: var(--gray-800);
+            padding: 0.75rem 1rem;
+            border-radius: 16px 16px 4px 16px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .message.system .message-content {
+            background: var(--gray-200);
+            color: var(--gray-600);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-style: italic;
+        }
+        
+        .message-sender {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Input Area */
+        .input-area {
+            padding: 1.25rem 2rem;
+            background: white;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .free-input-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+        
+        .input-btn {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+        
+        .input-btn:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.03);
+        }
+        
+        .input-btn .option-label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+        
+        .input-btn .option-desc {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        /* Response Feedback */
+        .response-feedback {
+            padding: 0.75rem 2rem;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .response-feedback.show {
+            display: block;
+        }
+        
+        .feedback-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feedback-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        .feedback-icon.good { background: #dcfce7; color: #166534; }
+        .feedback-icon.warn { background: #fef3c7; color: #92400e; }
+        .feedback-icon.bad { background: #fee2e2; color: #991b1b; }
+        
+        /* Debrief View */
+        .debrief {
+            display: none;
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .debrief.active {
+            display: block;
+        }
+        
+        .debrief-header {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .debrief-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .debrief-score {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+        
+        .debrief-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        
+        .debrief-content {
+            padding: 2rem;
+        }
+        
+        .debrief-section {
+            margin-bottom: 2rem;
+        }
+        
+        .debrief-section h3 {
+            font-size: 1rem;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gray-200);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.25rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--gray-300);
+        }
+        
+        .timeline-item.good::before { border-color: var(--success); background: var(--success); }
+        .timeline-item.warn::before { border-color: var(--warning); background: var(--warning); }
+        .timeline-item.bad::before { border-color: var(--danger); background: var(--danger); }
+        
+        .timeline-time {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-desc {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        /* Radar Chart */
+        .radar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .radar-chart {
+            width: 280px;
+            height: 280px;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .action-btn {
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--primary-light);
+        }
+        
+        .action-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+        
+        .action-btn.secondary:hover {
+            background: var(--gray-200);
+        }
+        
+        /* Quick Reply Buttons */
+        .quick-replies {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+        
+        .quick-reply {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quick-reply:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Free-text input */
+        .free-input-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            align-items: flex-end;
+        }
+        .free-input-row textarea {
+            flex: 1;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            resize: none;
+            height: 44px;
+            min-height: 44px;
+            max-height: 120px;
+            line-height: 1.5;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .free-input-row textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .free-input-row textarea::placeholder {
+            color: var(--gray-400);
+        }
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .send-btn:hover { background: var(--primary-light); }
+        .send-btn:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+        /* Thinking indicator */
+        .thinking-dot {
+            display: inline-flex;
+            gap: 4px;
+            padding: 8px 16px;
+        }
+        .thinking-dot span {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--gray-400);
+            animation: bounce 1.4s infinite;
+        }
+        .thinking-dot span:nth-child(2) { animation-delay: 0.2s; }
+        .thinking-dot span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        .ai-tag {
+            display: inline-block;
+            background: #ffffff;
+            color: #1e3a5f;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            margin-left: 0.75rem;
+            vertical-align: middle;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.3), 0 2px 8px rgba(0,0,0,0.15);
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-stats {
+                display: none;
+            }
+            
+            .scene-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sim-header-top {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: flex-start;
+            }
+            
+            .sim-header-actions {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .sim-header-bottom {
+                justify-content: center;
+            }
+            
+            .chat-area {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <div class="logo-text">
+                    <h1>销售总监情景训练中心 <span class="ai-tag">AI对话模式</span></h1>
+                    <span>美年大健康 · 能力提升实战模拟</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalSessions">0</div>
+                    <div class="stat-label">训练次数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgScore">--</div>
+                    <div class="stat-label">平均得分</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Scene Selection View -->
+        <div class="scene-selection" id="sceneSelection">
+            <!-- 情绪类场景 -->
+            <div class="scene-category">
+                <h2 class="category-title">
+                    <span class="category-icon emotion">😢</span>
+                    情绪处理场景
+                </h2>
+                <div class="scene-grid" id="emotionScenes"></div>
+            </div>
+            
+            <!-- 行为类场景 -->
+            <div class="scene-category">
+                <h2 class="category-title">
+                    <span class="category-icon behavior">⚠️</span>
+                    行为纠正场景
+                </h2>
+                <div class="scene-grid" id="behaviorScenes"></div>
+            </div>
+            
+            <!-- B端场景 -->
+            <div class="scene-category">
+                <h2 class="category-title">
+                    <span class="category-icon b端">🏢</span>
+                    B端客户场景
+                </h2>
+                <div class="scene-grid" id="bScenes"></div>
+            </div>
+            
+            <!-- C端场景 -->
+            <div class="scene-category">
+                <h2 class="category-title">
+                    <span class="category-icon c端">👤</span>
+                    C端客户场景
+                </h2>
+                <div class="scene-grid" id="cScenes"></div>
+            </div>
+            
+            <!-- Start Button -->
+            <div class="start-section">
+                <button class="start-btn" id="startBtn" disabled onclick="startSimulation()">
+                    🚀 开始模拟训练
+                </button>
+                <p style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--gray-500);">
+                    请先选择一个场景
+                </p>
+            </div>
+        </div>
+        
+        <!-- Simulator View -->
+        <div class="simulator" id="simulator">
+            <div class="sim-header">
+                <div class="sim-header-top">
+                    <div class="sim-info">
+                        <h2 id="simTitle">场景名称</h2>
+                        <p id="simDesc">场景描述</p>
+                    </div>
+                    <div class="sim-header-actions">
+                        <button onclick="exitSimulation()" class="sim-btn sim-btn-ghost">← 返回首页</button>
+                        <button onclick="finishTraining()" class="sim-btn sim-btn-success">✅ 完成训练</button>
+                    </div>
+                </div>
+                <div class="sim-header-bottom">
+                    <div class="sim-timer">
+                        <div class="time" id="timer">00:00</div>
+                        <div class="label">训练时长</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="emotion-bar">
+                <div class="emotion-label">
+                    <span>员工情绪指数</span>
+                    <span id="emotionPercent">50%</span>
+                </div>
+                <div class="emotion-track">
+                    <div class="emotion-fill emotion-stable" id="emotionFill" style="width: 50%"></div>
+                </div>
+                <div class="emotion-status">
+                    <span class="emotion-emoji" id="emotionEmoji">😐</span>
+                    <span id="emotionText">员工情绪稳定</span>
+                </div>
+            </div>
+            
+            <div class="chat-area" id="chatArea"></div>
+            
+            <div class="response-feedback" id="responseFeedback">
+                <div id="feedbackContent"></div>
+            </div>
+            
+            <div class="input-area">
+                <div class="free-input-row">
+                    <textarea id="freeInput" placeholder="输入你想说的话…" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendUserMessage()}" oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendUserMessage()">发送</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Debrief View -->
+        <div class="debrief" id="debrief">
+            <div class="debrief-header">
+                <h2>🎉 复盘报告</h2>
+                <div class="debrief-score" id="finalScore">85</div>
+                <div class="debrief-badge" id="finalBadge">良好</div>
+            </div>
+            
+            <div class="debrief-content">
+                <div class="debrief-section">
+                    <h3>📊 能力雷达图</h3>
+                    <div class="radar-container">
+                        <canvas id="radarChart" class="radar-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="debrief-section">
+                    <h3>⏱️ 关键决策点</h3>
+                    <div class="timeline" id="timeline"></div>
+                </div>
+                
+                <div class="debrief-section">
+                    <h3>💡 教练点评</h3>
+                    <div id="coachComment"></div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn secondary" onclick="backToHome()">返回首页</button>
+                    <button class="action-btn primary" onclick="restartSimulation()">再次练习</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // 场景数据库
+        const SCENES = {
+            emotion: [
+                {
+                    id: 'e1',
+                    title: '员工连续丢单后情绪崩溃',
+                    desc: '小王连续3个月没有签单，今天又丢了一个大客户，在工位上哭了起来',
+                    level: 1,
+                    tags: ['情绪安抚', '共情沟通'],
+                    context: '小王，28岁，入职1年，平时表现不错，但最近家里有事影响了工作状态'
+                },
+                {
+                    id: 'e2',
+                    title: '新员工三个月未开单想离职',
+                    desc: '小李是应届生，入职三个月没有开单，今天来提出辞职，说不适合做销售',
+                    level: 2,
+                    tags: ['职业规划', '信心重建'],
+                    context: '小李本科毕业，学习能力强，但缺乏实战经验，自我怀疑'
+                },
+                {
+                    id: 'e3',
+                    title: '老员工被降职后当众发火',
+                    desc: '张经理因业绩下滑被降为普通员工，在早会上当众摔门离开',
+                    level: 3,
+                    tags: ['高压处理', '面子维护'],
+                    context: '张经理40岁，在公司8年，贡献很大但最近精力下降'
+                }
+            ],
+            behavior: [
+                {
+                    id: 'b1',
+                    title: '老员工倚老卖老不配合新政策',
+                    desc: '老赵是公司的老销售，新政策推行时总是说"以前不是这样做的"，消极抵制',
+                    level: 2,
+                    tags: ['态度纠正', '变革管理'],
+                    context: '老赵45岁，年收入不错，对新变化有抵触心理'
+                },
+                {
+                    id: 'b2',
+                    title: '员工私下给客户返现',
+                    desc: '发现小周私自给客户返现2000元，套取公司福利，已经发生3次',
+                    level: 3,
+                    tags: ['合规教育', '纪律处理'],
+                    context: '小周30岁，为了维护客户关系擅自做主'
+                },
+                {
+                    id: 'b3',
+                    title: '承诺方案总是拖延交付',
+                    desc: '小陈总是不按时交付承诺给客户的方案，导致2个客户投诉',
+                    level: 1,
+                    tags: ['执行力', '时间管理'],
+                    context: '小陈25岁，做事认真但效率较低，承诺过多'
+                }
+            ],
+            b端: [
+                {
+                    id: 'bbt1',
+                    title: 'B端客户对接人突然离职',
+                    desc: '对接半年的大客户采购总监突然离职，新对接人不熟悉项目，要求重新报价',
+                    level: 2,
+                    tags: ['客户关系', '危机处理'],
+                    context: '这家客户年消费50万，是区域重点客户'
+                },
+                {
+                    id: 'bbt2',
+                    title: '竞标失败后销售团队士气低落',
+                    desc: '一个跟踪3个月的大单竞标失败，整个团队都很沮丧，有人提出换行业',
+                    level: 2,
+                    tags: ['团队激励', '心态调整'],
+                    context: '竞争对手以低于成本价中标'
+                },
+                {
+                    id: 'bbt3',
+                    title: 'B端客户要求回扣',
+                    desc: '客户采购负责人私下暗示，如果给5%回扣可以续约，合同金额100万',
+                    level: 3,
+                    tags: ['合规红线', '廉洁教育'],
+                    context: '这是公司最大的B端客户，续约对公司很重要'
+                }
+            ],
+            c端: [
+                {
+                    id: 'c1',
+                    title: '客户投诉体检报告出错',
+                    desc: '客户的体检报告显示怀孕了，但她是男性，情绪非常激动要投诉到媒体',
+                    level: 2,
+                    tags: ['投诉处理', '危机公关'],
+                    context: '经核实是系统录入错误，体检结果是准确的'
+                },
+                {
+                    id: 'c2',
+                    title: 'C端客户因排队时间长发火',
+                    desc: '周末高峰期，客户等待2小时还没做到B超，在前台大吵大闹要退款',
+                    level: 1,
+                    tags: ['客户体验', '情绪安抚'],
+                    context: '当天预约系统故障，没有提前通知客户'
+                },
+                {
+                    id: 'c3',
+                    title: '员工夸大宣传被客户质疑',
+                    desc: '销售为了冲业绩，夸大体检套餐效果，客户发现后要求全额退款并赔偿',
+                    level: 3,
+                    tags: ['合规销售', '诚信教育'],
+                    context: '该员工上个月业绩优秀，但用了不当话术'
+                }
+            ]
+        };
+        
+        // 对话选项配置
+        const DIALOGUE_TREES = {
+            'e1': {
+                initial: {
+                    speaker: '员工',
+                    text: '（低着头，声音哽咽）我是不是不适合做销售...连着三个月了，我真的很努力了，可是客户就是不签单...今天那个客户，我都跟了两个月了，最后还是没成...（眼泪掉下来）',
+                    emotion: 20,
+                    quickReplies: ['先冷静一下，我们慢慢说', '没关系，我来帮你分析', '你想过是什么原因吗']
+                },
+                options: [
+                    {
+                        text: '先冷静一下，我们慢慢说',
+                        label: '共情安抚',
+                        desc: '先稳定情绪，再了解情况',
+                        emotionDelta: 15,
+                        feedback: { type: 'good', text: '✓ 选择了先处理情绪，再处理事情，这是正确的顺序' },
+                        next: {
+                            speaker: '员工',
+                            text: '（擦眼泪）谢谢总监...我就是觉得自己太失败了，别人都能签单，为什么我不行...',
+                            emotion: 35,
+                            quickReplies: ['每个人的情况不一样，我们看看哪里出了问题', '你最近是不是有什么心事？', '失败是正常的，关键是怎么面对']
+                        }
+                    },
+                    {
+                        text: '没关系，我来帮你分析',
+                        label: '直接介入',
+                        desc: '直接进入问题分析',
+                        emotionDelta: -5,
+                        feedback: { type: 'warn', text: '⚠️ 直接给解决方案，员工可能还没准备好面对问题' },
+                        next: {
+                            speaker: '员工',
+                            text: '（愣了一下）可是...我不知道哪里出了问题，我觉得我已经很努力了...',
+                            emotion: 30,
+                            quickReplies: ['努力方向可能有问题，我们看看你的客户来源', '你觉得最大的困难是什么', '来，我们一起梳理一下']
+                        }
+                    },
+                    {
+                        text: '你想过是什么原因吗',
+                        label: '引导反思',
+                        desc: '让员工自己思考问题',
+                        emotionDelta: 0,
+                        feedback: { type: 'warn', text: '⚠️ 引导反思是好的，但要注意时机，现在员工情绪比较低落' },
+                        next: {
+                            speaker: '员工',
+                            text: '（沉默了一会儿）我...我也不知道...我就是感觉最近状态很差，可能是因为家里的事...',
+                            emotion: 25,
+                            quickReplies: ['家里有什么事吗？愿意说说吗', '我们可以先解决家里的问题', '状态不好会影响发挥，我们想想办法']
+                        }
+                    }
+                ],
+                continue: {
+                    '先处理情绪': {
+                        options: [
+                            { text: '每个人的情况不一样，我们看看哪里出了问题', label: '引导分析', emotionDelta: 10, feedback: { type: 'good', text: '✓ 在情绪稳定后引导分析，节奏很好' }, next: 'analyze' },
+                            { text: '你知道自己的客户主要从哪里来吗？', label: '了解渠道', emotionDelta: 5, feedback: { type: 'good', text: '✓ 从具体问题入手，帮助员工理清思路' }, next: 'analyze' }
+                        ]
+                    },
+                    '直接介入': {
+                        options: [
+                            { text: '你最近主要在用什么方式开发客户？', label: '了解方法', emotionDelta: 5, feedback: { type: 'good', text: '✓ 开始了解具体情况' }, next: 'analyze' },
+                            { text: '来，我们一起梳理一下你的客户漏斗', label: '数据梳理', emotionDelta: 5, feedback: { type: 'good', text: '✓ 用数据帮助员工看清问题' }, next: 'analyze' }
+                        ]
+                    },
+                    '引导反思': {
+                        options: [
+                            { text: '家里有什么事吗？愿意说说吗', label: '关心生活', emotionDelta: 10, feedback: { type: 'good', text: '✓ 展现人文关怀，了解员工的状态来源' }, next: 'personal' },
+                            { text: '状态不好会影响发挥，我们想想办法', label: '积极引导', emotionDelta: 5, feedback: { type: 'good', text: '✓ 认可问题存在，并表达愿意一起解决' }, next: 'analyze' }
+                        ]
+                    }
+                },
+                analyze: {
+                    speaker: '员工',
+                    text: '（打开手机看数据）我主要是在门店接待客户，然后也会打打电话...上个月打了200多个电话，约了20多个，实际来了不到5个...',
+                    emotion: 40,
+                    quickReplies: ['电话质量怎么样？客户画像清晰吗？', '门店的自然流量有限，我们可以拓展线上渠道', '你的转化率低于平均水平，我们看看问题在哪']
+                },
+                personal: {
+                    speaker: '员工',
+                    text: '（叹气）我爸最近住院了，我每天下班要去医院陪护...晚上睡不好，白天根本没心思工作...',
+                    emotion: 30,
+                    quickReplies: ['原来是这样，家人的健康最重要', '这段时间我们可以调整一下你的工作安排', '你之前为什么没有跟我说？']
+                },
+                endings: {
+                    good: {
+                        speaker: '员工',
+                        text: '（露出笑容）谢谢总监，我明白了...原来我一直在用错误的方法，还以为自己不够努力。我回去调整一下，下周开始试试你说的方式。',
+                        emotion: 75
+                    },
+                    mid: {
+                        speaker: '员工',
+                        text: '（点点头）我知道了...我会努力的。但是总监，我真的不确定能不能做好销售...',
+                        emotion: 50
+                    },
+                    bad: {
+                        speaker: '员工',
+                        text: '（沉默，眼神闪躲）...好吧，那我再试试看。（内心：这领导根本不理解我）',
+                        emotion: 30
+                    }
+                }
+            },
+            'b1': {
+                initial: {
+                    speaker: '员工',
+                    text: '（靠在椅背上，翻着手机）又搞什么新政策？以前我们这套流程跑了多少年了，说改就改？我就不明白了，老方法哪里不好了，非要瞎折腾...',
+                    emotion: 60,
+                    quickReplies: ['老赵，能聊聊你对新政策的看法吗？', '我知道你经验丰富，但这次政策有它的道理', '不改不行，这是公司的决定']
+                },
+                options: [
+                    {
+                        text: '老赵，能聊聊你对新政策的看法吗？',
+                        label: '主动倾听',
+                        desc: '先听听老员工的想法',
+                        emotionDelta: 10,
+                        feedback: { type: 'good', text: '✓ 尊重老员工的意见，先听再说' },
+                        next: {
+                            speaker: '员工',
+                            text: '（放下手机，看了你一眼）看法？我在这行干了8年，什么没见过。这政策要是能成，我把名字倒过来写。以前XX公司也搞过这套，不到半年就废了。',
+                            emotion: 55,
+                            quickReplies: ['你说的那个案例能详细讲讲吗？', '所以你觉得问题出在哪里？', '你的经验很重要，但我们也要看看市场变化']
+                        }
+                    },
+                    {
+                        text: '我知道你经验丰富，但这次政策有它的道理',
+                        label: '直接说服',
+                        desc: '强调政策的合理性',
+                        emotionDelta: -10,
+                        feedback: { type: 'warn', text: '⚠️ 直接否定员工的态度，可能引发更强的抵触' },
+                        next: {
+                            speaker: '员工',
+                            text: '（冷笑）道理？什么道理？我只知道以前每次改政策，最后都是一阵风。领导拍脑袋想一出是一出，累的还是我们底下人。',
+                            emotion: 45,
+                            quickReplies: ['这次不一样，老板亲自盯的', '你能具体说说哪里不合理吗', '我理解你的担心，但我们得配合执行']
+                        }
+                    },
+                    {
+                        text: '不改不行，这是公司的决定',
+                        label: '施压执行',
+                        desc: '强调执行的重要性',
+                        emotionDelta: -20,
+                        feedback: { type: 'bad', text: '✗ 用权力压人会严重伤害员工自尊，效果往往适得其反' },
+                        next: {
+                            speaker: '员工',
+                            text: '（站起来）行行行，您说了算，我配合还不行吗。（转身离开，小声嘀咕）又来这套...',
+                            emotion: 25,
+                            quickReplies: []
+                        }
+                    }
+                ],
+                continue: {},
+                analyze: {
+                    speaker: '员工',
+                    text: '问题在哪？问题在于你们根本不了解一线的情况！客户关系是要靠时间养的，你们非要搞什么标准化流程，客户感受不到温度，谁还跟你续约？',
+                    emotion: 50,
+                    quickReplies: ['你说得对，流程不能替代人情', '标准化是为了保证底线，人情是你发挥的空间', '我们可以把标准流程和你的经验结合一下']
+                },
+                personal: {
+                    speaker: '员工',
+                    text: '（叹气）我在这公司干了8年，现在让我像个新人一样听话？我不是接受不了变化，我是接受不了不被尊重。',
+                    emotion: 40,
+                    quickReplies: ['你说得对，这方面确实没做好', '你能这样坦诚我很高兴', '我找你就是想听听你的意见']
+                },
+                endings: {
+                    good: {
+                        speaker: '员工',
+                        text: '（表情缓和）这样啊...那行，你说的这个角度我倒是没想过。行，我配合试试看，但要是真不行，你得帮我反映上去。',
+                        emotion: 70
+                    },
+                    mid: {
+                        speaker: '员工',
+                        text: '（勉强点头）好吧，我先按你说的做。但我丑话说前头，要是出问题别赖我。',
+                        emotion: 45
+                    },
+                    bad: {
+                        speaker: '员工',
+                        text: '（敷衍）知道了知道了，我去执行就是了。（心想：反正也就是一阵风）',
+                        emotion: 30
+                    }
+                }
+            }
+        };
+        
+        // ========== AI 对话引擎 (本地规则模拟) ==========
+        const AI_ENGINE = {
+            // 关键词分析
+            analyzeInput(text) {
+                const analysis = { empathy: 0, aggression: 0, solution: 0, trust: 0, listen: 0 };
+                
+                const empathyWords = ['理解', '感受', '不容易', '辛苦', '慢慢', '没关系', '我懂', '别急', '先冷静', '说说', '愿意听', '关心', '休息', '调整', '明白', '体会', '站在你的角度'];
+                const aggressionWords = ['必须', '马上', '不许', '不能', '做不到', '绩效', '考核', '扣', '警告', '不听', '再这样', '最后一次', '怎么回事', '为什么总是', '你到底'];
+                const solutionWords = ['方案', '建议', '试试', '方法', '计划', '目标', '一起', '分析', '梳理', '数据', '渠道', '客户', '解决', '合作', '资源', '支持'];
+                const trustWords = ['相信', '你一定', '你肯定', '我支持', '放心', '交给你', '有我', '帮你想', '我们', '团队', '你能行'];
+                const listenWords = ['你说', '详细说', '具体', '然后呢', '还有', '继续', '我在听', '请讲', '想听听'];
+                
+                empathyWords.forEach(w => { if (text.includes(w)) analysis.empathy += 2; });
+                aggressionWords.forEach(w => { if (text.includes(w)) analysis.aggression += 2; });
+                solutionWords.forEach(w => { if (text.includes(w)) analysis.solution += 2; });
+                trustWords.forEach(w => { if (text.includes(w)) analysis.trust += 2; });
+                listenWords.forEach(w => { if (text.includes(w)) analysis.listen += 2; });
+                
+                return analysis;
+            },
+
+            // 根据场景和情绪生成回复
+            generateResponse(sceneId, userText, emotionLevel, dialogueHistory) {
+                // SCENES 是嵌套结构，需要遍历分类查找
+                const allScenes = [...SCENES.emotion, ...SCENES.behavior, ...SCENES.b端, ...SCENES.c端];
+                const scene = allScenes.find(s => s.id === sceneId);
+
+                const analysis = this.analyzeInput(userText);
+                const category = sceneId.match(/^[a-z]+/)?.[0] || sceneId;
+                
+                let emotionChange = 0;
+                let score = 0;
+
+                // 基础情绪调整逻辑
+                if (analysis.empathy > 0) { emotionChange += 5; score += 15; }
+                if (analysis.trust > 0) { emotionChange += 8; score += 20; }
+                if (analysis.solution > 0) { emotionChange += 3; score += 10; }
+                if (analysis.listen > 0) { emotionChange += 4; score += 12; }
+                if (analysis.aggression > 0) { emotionChange -= 10; score -= 25; }
+
+                const templates = this.getResponseTemplates(category, emotionLevel + emotionChange, analysis);
+                const response = templates[Math.floor(Math.random() * templates.length)];
+
+                return {
+                    text: response,
+                    emotionChange: Math.max(-20, Math.min(20, emotionChange)),
+                    score: Math.max(0, score),
+                    analysis: analysis
+                };
+            },
+
+            getResponseTemplates(category, emotionLevel, analysis) {
+                if (category === 'e' || category === 'em') {
+                    if (emotionLevel >= 70) {
+                        if (analysis.empathy > 0) {
+                            return ['谢谢您愿意听我说……其实我心里确实很难受，感觉压力好大。', '您能理解我我就很感激了。这个月我真的尽力了，但有些事情确实超出我的控制。', '嗯……听您这么说，我感觉好多了。其实我也不想这样，只是真的太累了。'];
+                        }
+                        if (analysis.solution > 0) {
+                            return ['您说的有道理，但我现在脑子很乱，可能需要一点时间消化。', '这个方案……我需要想一想。您能给我点时间吗？', '好的，我试着按您说的做吧。不瞒您说，我确实不太敢面对那些客户了。'];
+                        }
+                        return ['……好吧，我知道了。', '嗯，我再想想。', '您说的我都听进去了。'];
+                    } else if (emotionLevel >= 30) {
+                        if (analysis.aggression > 0) {
+                            return ['……你根本不了解我的处境。', '我不想说了。', '您怎么说不重要，实际情况您又不知道。'];
+                        }
+                        if (analysis.empathy > 0 || analysis.listen > 0) {
+                            return ['……（犹豫了一下）真的吗？您真的愿意听我说？', '其实……我有很多话想说，但不知道该从哪里开始。', '（眼眶有些红）谢谢您肯花时间听我的事……'];
+                        }
+                        return ['我……我不知道该说什么。', '您不懂那种感觉。', '(沉默)'];
+                    } else {
+                        if (analysis.empathy >= 4 || analysis.listen >= 4) {
+                            return ['……（深吸一口气，终于愿意开口）您真的……想知道吗？'];
+                        }
+                        return ['……', '我不知道。', '没什么好说的。（转身要离开）'];
+                    }
+                } else if (category === 'b' || category === 'be') {
+                    if (emotionLevel >= 70) {
+                        if (analysis.trust > 0) return ['谢谢您的信任。说实话，我之前确实做了一些不对的决定。', '您相信我，我会用行动证明的。这次教训我已经记住了。', '能遇到这样的领导，我很幸运。我一定不辜负期望。'];
+                        if (analysis.solution > 0) return ['好，我们一起梳理一下，找出问题在哪里。', '这个思路很清晰，我跟着做就是了。', '嗯，按这个方法来，我相信能扭转局面。'];
+                        return ['好的总监，我明白了。', '收到，我这周就调整过来。', '放心吧，下个月业绩一定回升。'];
+                    } else if (emotionLevel >= 30) {
+                        if (analysis.aggression > 0) return ['您不用这样说吧，我自己知道做得不好。', '（攥紧拳头）我会"好好反思"的。', '您说的都对你说的都不对，行了吧。'];
+                        if (analysis.empathy > 0) return ['……您说得挺有道理的。我承认之前有些事情做得不对。', '其实我自己也很懊恼，真的。', '能跟您把话说开，我感觉好多了。'];
+                        return ['我知道您是为我好。', '行吧，我再看。', '您说什么就是什么吧。'];
+                    } else {
+                        return ['（看了一眼，不说话）……', '随您怎么处理。', '绩效差扣钱，您不用解释。（摔门离开）'];
+                    }
+                } else if (category === 'g') {
+                    if (emotionLevel >= 70) {
+                        if (analysis.solution > 0) return ['总监，这个思路我认可。不过B端客户有些特殊需求，我之前没跟您说清楚。', '好的，您帮我把关，我执行。这块客户我熟，应该能配合。', '这个方案我配合技术部门一起来做。时间上您看怎么排？'];
+                        return ['好的，我马上跟进这件事。', '明白，这个客户我熟，交给我吧。', '总监放心，我这边没问题。'];
+                    } else if (emotionLevel >= 30) {
+                        if (analysis.aggression > 0) return ['B端跟C端不一样，您不懂一线情况。', '这些客户很麻烦的，您以为我想做不好吗？', '说绩效容易，搞定客户难。'];
+                        if (analysis.listen > 0) return ['……其实B端有些问题我一直想反映，但之前怕您不高兴。', '您愿意听吗？这里面的门道挺多的。'];
+                        return ['我看看吧。', '这个问题比较复杂……', '唉，不太好办啊。'];
+                    } else {
+                        return ['您不了解B端。', '算了，没必要解释。', '（敷衍地点头）嗯嗯嗯。'];
+                    }
+                } else if (category === 'c') {
+                    if (emotionLevel >= 70) {
+                        if (analysis.trust > 0 || analysis.empathy > 0) return ['总监，谢谢您帮我说话。C端客户确实难搞，我尽力了。', '您能理解就好。这个月其实我做了很多尝试，效果不好而已。', '有您支持我就放心了。那我继续努力!'];
+                        return ['好的，我按您的方法做。', '收到，这周把数据报上来给你看。', '嗯，我再优化一下话术。'];
+                    } else if (emotionLevel >= 30) {
+                        if (analysis.aggression > 0) return ['C端本来就不稳定，您拿B端标准来套不合适吧？', '我都说了不容易，您非要说我不够努力……', '我天天跑断腿，您知道吗？'];
+                        return ['我尽量吧。', '再看吧，不保证结果。', '行，我知道了。'];
+                    } else {
+                        return ['反正说多了也没用。', '您觉得是就是吧。', '……（低头玩手机，不回应）'];
+                    }
+                }
+                return ['嗯，我考虑一下。', '好的吧。', '收到。'];
+            },
+
+            // 生成智能建议回复
+            getSuggestionReplies(sceneId, emotionLevel) {
+                const suggestions = [
+                    '我理解你的感受，愿意跟我说说吗？',
+                    '我来帮你分析一下问题出在哪里。',
+                    '我们一起想想办法，好不好？',
+                    '谢谢你为团队付出的努力。',
+                    '你的能力我信得过，这次一定能行。',
+                    '别着急，先冷静一下再说。',
+                    '我支持你，咱们一起扛。',
+                    '具体遇到什么困难了？详细说说。'
+                ];
+                
+                const lowEmotionSuggestions = [
+                    '你不说话我也能理解，但我很想知道发生了什么。',
+                    '我不会急着评判，愿意聊聊吗？',
+                    '我总觉得你有想法，方便的时候说一说。'
+                ];
+                
+                const finalSuggestions = [];
+                if (emotionLevel < 30) {
+                    finalSuggestions.push(...lowEmotionSuggestions);
+                }
+                finalSuggestions.push(...suggestions);
+                
+                return finalSuggestions.slice(0, 4);
+            }
+        };
+
+        // 状态管理
+        let currentScene = null;
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let emotionLevel = 50;
+        let decisionLog = [];
+        let scores = { empathy: 0, solution: 0, control: 0, trust: 0, growth: 0 };
+        let dialogueStep = 'initial';
+        let currentBranch = null;
+        
+        // 初始化
+        function init() {
+            renderScenes();
+            loadStats();
+        }
+        
+        // 渲染场景卡片
+        function renderScenes() {
+            const categories = ['emotion', 'behavior', 'b端', 'c端'];
+            const categoryNames = { emotion: 'emotionScenes', behavior: 'behaviorScenes', b端: 'bScenes', c端: 'cScenes' };
+            
+            categories.forEach(cat => {
+                const container = document.getElementById(categoryNames[cat]);
+                container.innerHTML = SCENES[cat].map(scene => `
+                    <div class="scene-card" data-id="${scene.id}" onclick="selectScene('${scene.id}')">
+                        <span class="scene-level level-${scene.level}">Level ${scene.level}</span>
+                        <h3 class="scene-title">${scene.title}</h3>
+                        <p class="scene-desc">${scene.desc}</p>
+                        <div>
+                            ${scene.tags.map(tag => `<span class="scene-tag">${tag}</span>`).join(' ')}
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+        
+        // 选择场景
+        function selectScene(id) {
+            document.querySelectorAll('.scene-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.id === id);
+            });
+            
+            currentScene = findSceneById(id);
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('startBtn').innerHTML = '🚀 开始模拟训练';
+        }
+        
+        // 查找场景
+        function findSceneById(id) {
+            for (const cat of Object.values(SCENES)) {
+                const scene = cat.find(s => s.id === id);
+                if (scene) return scene;
+            }
+            return null;
+        }
+        
+        // 开始模拟
+        function startSimulation() {
+            if (!currentScene) return;
+            
+            document.getElementById('sceneSelection').classList.add('hidden');
+            document.getElementById('simulator').classList.add('active');
+            
+            document.getElementById('simTitle').textContent = currentScene.title;
+            document.getElementById('simDesc').textContent = currentScene.context;
+            
+            emotionLevel = 50;
+            elapsedSeconds = 0;
+            decisionLog = [];
+            scores = { empathy: 50, solution: 50, control: 50, trust: 50, growth: 50 };
+            dialogueStep = 'initial';
+            currentBranch = null;
+            
+            updateEmotionUI();
+            startTimer();
+            showInitialMessage();
+        }
+        
+        // 显示初始消息
+        function showInitialMessage() {
+            const chatArea = document.getElementById('chatArea');
+            chatArea.innerHTML = '';
+            
+            // 场景背景
+            addMessage('system', '📋 场景背景：' + currentScene.context);
+            
+            // 员工第一句话
+            const dialogueTree = getDialogueTree(currentScene.id);
+            if (dialogueTree && dialogueTree.initial) {
+                addMessage('employee', dialogueTree.initial.text, '员工');
+                emotionLevel = dialogueTree.initial.emotion;
+                updateEmotionUI();
+                renderOptions(dialogueTree.initial.quickReplies, dialogueTree.options || []);
+            } else {
+                // AI 模式：生成默认初始消息
+                const category = currentScene.id.split('-')[0];
+                const defaultInitials = {
+                    'e': { text: '(走进办公室，表情沮丧)总监，您找我……', emotion: 25 },
+                    'b': { text: '(点头，坐下)总监，关于那个问题，您做得既然都这样了，我说说也行。', emotion: 35 },
+                    'g': { text: '(拿着资料进来)总监，B端客户这块，有些情况我得反映一下。', emotion: 40 },
+                    'c': { text: '(敲门进)总监，C端这边我有点想法，想跟您说说。', emotion: 45 },
+                    'em': { text: '(眼眶微红)我就知道您会找我……', emotion: 20 },
+                    'be': { text: '(站定)好的，我听着。', emotion: 30 }
+                };
+                const initial = defaultInitials[category] || { text: '(走进办公室)总监，您找我？', emotion: 40 };
+                addMessage('employee', initial.text, '员工');
+                emotionLevel = initial.emotion;
+                updateEmotionUI();
+                
+                // 显示智能建议
+                const suggestions = AI_ENGINE.getSuggestionReplies(currentScene.id, emotionLevel);
+                renderOptions(suggestions, []);
+            }
+        }
+        
+        // 获取对话树
+        function getDialogueTree(sceneId) {
+            // 简化处理，主要场景有完整对话树
+            if (sceneId === 'e1') return DIALOGUE_TREES['e1'];
+            if (sceneId === 'b1') return DIALOGUE_TREES['b1'];
+            return null;
+        }
+        
+        // 添加消息
+        function addMessage(type, text, sender) {
+            const chatArea = document.getElementById('chatArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const avatarText = type === 'supervisor' ? '总' : type === 'employee' ? '员' : 'ℹ';
+            const senderName = sender || (type === 'supervisor' ? '你（销售总监）' : '员工');
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatarText}</div>
+                <div class="message-content">
+                    ${type !== 'system' ? `<div class="message-sender">${senderName}</div>` : ''}
+                    <div>${text}</div>
+                </div>
+            `;
+            
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // 显示思考中
+        function showThinking() {
+            const chatArea = document.getElementById('chatArea');
+            const thinkingDiv = document.createElement('div');
+            const id = 'thinking-' + Date.now();
+            thinkingDiv.id = id;
+            thinkingDiv.className = 'message employee';
+            thinkingDiv.innerHTML = `
+                <div class="message-avatar">员</div>
+                <div class="message-content">
+                    <div class="message-sender">员工</div>
+                    <div class="thinking-dot"><span></span><span></span><span></span></div>
+                </div>
+            `;
+            chatArea.appendChild(thinkingDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+            return id;
+        }
+
+        function removeThinking(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+        
+        // 渲染选项
+        function renderOptions(quickReplies, options) {
+            const inputOptions = document.getElementById('inputOptions');
+            inputOptions.innerHTML = '';
+            
+            // 如果有预设选项
+            if (options && options.length > 0) {
+                options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'input-btn';
+                    btn.innerHTML = `
+                        <span class="option-label">${opt.label}</span>
+                        <span class="option-desc">${opt.desc}</span>
+                    `;
+                    btn.onclick = () => selectOption(opt, idx);
+                    inputOptions.appendChild(btn);
+                });
+            }
+            
+            // 如果有快捷回复
+            if (quickReplies && quickReplies.length > 0) {
+                const quickReplyDiv = document.createElement('div');
+                quickReplyDiv.className = 'quick-replies';
+                quickReplyDiv.innerHTML = quickReplies.map((reply, idx) => 
+                    `<button class="quick-reply" onclick="selectQuickReply(${idx})">${reply}</button>`
+                ).join('');
+                inputOptions.appendChild(quickReplyDiv);
+                
+                // 存储快捷回复
+                window.currentQuickReplies = quickReplies;
+                window.currentOptions = options;
+            }
+        }
+        
+        // 选择快捷回复
+        function selectQuickReply(idx) {
+            const reply = window.currentQuickReplies[idx];
+            const options = window.currentOptions || [];
+            
+            addMessage('supervisor', reply);
+            
+            // 找到匹配的选项
+            let matchedOption = options.find(o => o.text === reply);
+            if (matchedOption) {
+                selectOption(matchedOption, options.indexOf(matchedOption));
+            } else if (options.length > 0) {
+                // 如果没有精确匹配，使用第一个选项的反馈
+                handleResponse(options[0], reply);
+            } else {
+                // 模拟响应
+                simulateResponse(reply);
+            }
+        }
+        
+        // 选择选项
+        function selectOption(option, idx) {
+            addMessage('supervisor', option.text);
+            
+            // 记录决策
+            const decision = {
+                time: formatTime(elapsedSeconds),
+                text: option.label,
+                type: option.feedback?.type || 'neutral'
+            };
+            decisionLog.push(decision);
+            
+            // 显示反馈
+            showFeedback(option.feedback);
+            
+            // 更新情绪
+            if (option.emotionDelta) {
+                emotionLevel = Math.max(0, Math.min(100, emotionLevel + option.emotionDelta));
+                updateEmotionUI();
+            }
+            
+            // 更新评分
+            updateScores(option);
+            
+            // 处理下一步
+            setTimeout(() => {
+                if (option.next) {
+                    showNextMessage(option.next);
+                } else {
+                    handleResponse(option, option.text);
+                }
+            }, 1500);
+        }
+        
+        // 显示下一步消息
+        function showNextMessage(nextKey) {
+            const dialogueTree = getDialogueTree(currentScene.id);
+            if (!dialogueTree) {
+                simulateResponse('');
+                return;
+            }
+            
+            let nextData = null;
+            if (nextKey === 'analyze' && dialogueTree.analyze) {
+                nextData = dialogueTree.analyze;
+                dialogueStep = 'analyze';
+            } else if (nextKey === 'personal' && dialogueTree.personal) {
+                nextData = dialogueTree.personal;
+                dialogueStep = 'personal';
+            }
+            
+            if (nextData) {
+                addMessage('employee', nextData.text, nextData.speaker || '员工');
+                emotionLevel = nextData.emotion;
+                updateEmotionUI();
+                renderOptions(nextData.quickReplies, []);
+            } else {
+                simulateResponse('');
+            }
+        }
+        
+        // 处理响应
+        function handleResponse(option, userText) {
+            if (option.next) {
+                showNextMessage(option.next);
+            } else {
+                simulateResponse(userText);
+            }
+        }
+        
+        // 模拟AI响应
+        // 自由文字输入发送
+        async function sendUserMessage() {
+            const input = document.getElementById('freeInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // 禁用发送，显示发送中
+            sendBtn.disabled = true;
+            sendBtn.textContent = '发送中...';
+            input.disabled = true;
+
+            // 清空输入
+            input.value = '';
+            autoResize(input);
+
+            // 添加用户消息
+            addMessage('supervisor', text);
+
+            // 记录决策
+            decisionLog.push({
+                time: formatTime(elapsedSeconds),
+                text: text,
+                type: 'free'
+            });
+
+            // 显示思考中
+            const thinkingId = showThinking();
+
+            // 短暂延迟模拟"思考"
+            await new Promise(r => setTimeout(r, 800 + Math.random() * 700));
+
+            // 调用 AI 引擎
+            const result = AI_ENGINE.generateResponse(currentScene.id, text, emotionLevel, decisionLog);
+
+            // 移除思考提示
+            removeThinking(thinkingId);
+
+            // 更新情绪
+            emotionLevel = Math.max(0, Math.min(100, emotionLevel + result.emotionChange));
+            updateEmotionUI();
+
+            // 更新评分（根据解析结果）
+            if (result.analysis) {
+                if (result.analysis.empathy > 0) scores.empathy += result.analysis.empathy;
+                if (result.analysis.solution > 0) scores.solution += result.analysis.solution;
+                if (result.analysis.trust > 0) scores.trust += result.analysis.trust;
+                if (result.analysis.listen > 0) scores.growth += result.analysis.listen;
+                if (result.analysis.aggression > 0) scores.control -= result.analysis.aggression;
+            }
+
+            // 添加 AI 回复
+            addMessage('employee', result.text, '员工');
+
+            // 更新建议回复
+            setTimeout(() => {
+                const suggestions = AI_ENGINE.getSuggestionReplies(currentScene.id, emotionLevel);
+                renderOptions(suggestions, []);
+            }, 500);
+
+            // 恢复发送状态
+            sendBtn.disabled = false;
+            sendBtn.textContent = '发送';
+            input.disabled = false;
+            input.focus();
+        }
+
+        // 文本框自适应高度
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+        }
+
+        function simulateResponse(userText) {
+            const dialogueTree = getDialogueTree(currentScene.id);
+            
+            // 简化处理：随机进入结束
+            const rand = Math.random();
+            let endingType = rand < 0.5 ? 'good' : rand < 0.8 ? 'mid' : 'bad';
+            
+            // 根据整体表现调整
+            const avgScore = Object.values(scores).reduce((a, b) => a + b, 0) / 5;
+            if (avgScore > 65) endingType = 'good';
+            else if (avgScore < 40) endingType = 'bad';
+            else endingType = 'mid';
+            
+            const endings = {
+                'e1': {
+                    good: '（露出笑容）谢谢总监，我明白了...原来我一直在用错误的方法，还以为自己不够努力。我回去调整一下，下周开始试试你说的方式。',
+                    mid: '（点点头）我知道了...我会努力的。但是总监，我真的不确定能不能做好销售...',
+                    bad: '（沉默，眼神闪躲）...好吧，那我再试试看。（内心：这领导根本不理解我）'
+                },
+                'b1': {
+                    good: '（表情缓和）这样啊...那行，你说的这个角度我倒是没想过。行，我配合试试看，但要是真不行，你得帮我反映上去。',
+                    mid: '（勉强点头）好吧，我先按你说的做。但我丑话说前头，要是出问题别赖我。',
+                    bad: '（敷衍）知道了知道了，我去执行就是了。（心想：反正也就是一阵风）'
+                }
+            };
+            
+            const endingText = endings[currentScene.id]?.[endingType] || '（点点头）好的，我知道了，谢谢总监。';
+            
+            setTimeout(() => {
+                addMessage('employee', endingText, '员工');
+                
+                // 更新最终情绪
+                if (endingType === 'good') emotionLevel = 75;
+                else if (endingType === 'mid') emotionLevel = 50;
+                else emotionLevel = 25;
+                updateEmotionUI();
+                
+                // 显示结束选项
+                setTimeout(() => {
+                    addMessage('system', '🎯 对话结束。请根据整个沟通过程完成评分。');
+                    showEndOptions();
+                }, 1500);
+            }, 1000);
+        }
+        
+        // 显示结束选项
+        function showEndOptions() {
+            const inputOptions = document.getElementById('inputOptions');
+            inputOptions.innerHTML = `
+                <button class="input-btn" style="grid-column: 1/-1; text-align: center; background: linear-gradient(135deg, #059669, #10b981); color: white; border: none;" onclick="finishSimulation()">
+                    <span class="option-label">✅ 完成复盘</span>
+                    <span class="option-desc">生成复盘报告</span>
+                </button>
+            `;
+        }
+        
+        // 显示反馈
+        function showFeedback(feedback) {
+            if (!feedback) return;
+            
+            const feedbackDiv = document.getElementById('responseFeedback');
+            const contentDiv = document.getElementById('feedbackContent');
+            
+            const iconClass = feedback.type === 'good' ? 'good' : feedback.type === 'warn' ? 'warn' : 'bad';
+            const icon = feedback.type === 'good' ? '✓' : feedback.type === 'warn' ? '⚠' : '✗';
+            
+            contentDiv.innerHTML = `
+                <div class="feedback-item">
+                    <span class="feedback-icon ${iconClass}">${icon}</span>
+                    <span>${feedback.text}</span>
+                </div>
+            `;
+            
+            feedbackDiv.classList.add('show');
+            
+            setTimeout(() => {
+                feedbackDiv.classList.remove('show');
+            }, 4000);
+        }
+        
+        // 更新评分
+        function updateScores(option) {
+            if (!option.feedback) return;
+            
+            const type = option.feedback.type;
+            if (type === 'good') {
+                scores.empathy += 5;
+                scores.solution += 3;
+                scores.control += 5;
+                scores.trust += 5;
+                scores.growth += 3;
+            } else if (type === 'warn') {
+                scores.empathy += 0;
+                scores.solution += 0;
+                scores.control += 0;
+                scores.trust -= 2;
+                scores.growth += 0;
+            } else {
+                scores.empathy -= 5;
+                scores.solution -= 3;
+                scores.control -= 5;
+                scores.trust -= 5;
+                scores.growth -= 3;
+            }
+            
+            // 确保分数在0-100之间
+            for (let key in scores) {
+                scores[key] = Math.max(0, Math.min(100, scores[key]));
+            }
+        }
+        
+        // 更新情绪UI
+        function updateEmotionUI() {
+            const fill = document.getElementById('emotionFill');
+            const percent = document.getElementById('emotionPercent');
+            const emoji = document.getElementById('emotionEmoji');
+            const text = document.getElementById('emotionText');
+            
+            fill.style.width = emotionLevel + '%';
+            percent.textContent = emotionLevel + '%';
+            
+            // 根据情绪值更新样式和文字
+            if (emotionLevel >= 70) {
+                fill.className = 'emotion-fill emotion-stable';
+                emoji.textContent = '😊';
+                text.textContent = '员工情绪良好，信任度高';
+            } else if (emotionLevel >= 40) {
+                fill.className = 'emotion-fill emotion-warning';
+                emoji.textContent = '😐';
+                text.textContent = '员工情绪稳定，略有防备';
+            } else {
+                fill.className = 'emotion-fill emotion-danger';
+                emoji.textContent = '😢';
+                text.textContent = '员工情绪低落，沟通受阻';
+            }
+        }
+        
+        // 计时器
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer').textContent = formatTime(elapsedSeconds);
+            }, 1000);
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // 完成模拟
+        function finishSimulation() {
+            clearInterval(timerInterval);
+            
+            document.getElementById('simulator').classList.remove('active');
+            document.getElementById('debrief').classList.add('active');
+            
+            // 计算总分
+            const avgScore = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / 5);
+            document.getElementById('finalScore').textContent = avgScore;
+            
+            // 设置评价
+            let badge = '优秀';
+            if (avgScore < 50) badge = '需改进';
+            else if (avgScore < 70) badge = '良好';
+            document.getElementById('finalBadge').textContent = badge;
+            
+            // 渲染时间线
+            renderTimeline();
+            
+            // 渲染雷达图
+            renderRadarChart();
+            
+            // 教练点评
+            renderCoachComment(avgScore);
+            
+            // 保存统计
+            saveStats(avgScore);
+        }
+        
+        // 渲染时间线
+        function renderTimeline() {
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = decisionLog.map(d => `
+                <div class="timeline-item ${d.type}">
+                    <div class="timeline-time">${d.time}</div>
+                    <div class="timeline-title">${d.text}</div>
+                    <div class="timeline-desc">${getDecisionDesc(d.type)}</div>
+                </div>
+            `).join('');
+        }
+        
+        function getDecisionDesc(type) {
+            if (type === 'good') return '决策恰当，对话氛围积极';
+            if (type === 'warn') return '决策有改进空间，注意方式方法';
+            return '决策欠佳，可能引发负面情绪';
+        }
+        
+        // 渲染雷达图
+        function renderRadarChart() {
+            const canvas = document.getElementById('radarChart');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 280;
+            canvas.height = 280;
+            
+            const centerX = 140;
+            const centerY = 140;
+            const maxRadius = 100;
+            
+            const dimensions = ['共情能力', '问题解决', '情绪控制', '建立信任', '成长引导'];
+            const values = [scores.empathy, scores.solution, scores.control, scores.trust, scores.growth];
+            
+            // 绘制背景
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            
+            // 绘制同心圆
+            for (let r = 20; r <= 100; r += 20) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            
+            // 绘制轴线
+            const angleStep = (Math.PI * 2) / 5;
+            dimensions.forEach((dim, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const x = centerX + Math.cos(angle) * maxRadius;
+                const y = centerY + Math.sin(angle) * maxRadius;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                
+                // 标签
+                const labelX = centerX + Math.cos(angle) * (maxRadius + 25);
+                const labelY = centerY + Math.sin(angle) * (maxRadius + 25);
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(dim, labelX, labelY);
+            });
+            
+            // 绘制数据
+            ctx.beginPath();
+            values.forEach((val, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const radius = (val / 100) * maxRadius;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+            
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // 数据点
+            values.forEach((val, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const radius = (val / 100) * maxRadius;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#2563eb';
+                ctx.fill();
+            });
+        }
+        
+        // 教练点评
+        function renderCoachComment(score) {
+            const comment = document.getElementById('coachComment');
+            
+            let strengths = [];
+            let improvements = [];
+            
+            if (scores.empathy > 60) strengths.push('共情能力较好，能够理解员工感受');
+            else if (scores.empathy < 40) improvements.push('需要加强对员工情绪的关注和回应');
+            
+            if (scores.solution > 60) strengths.push('问题分析和解决能力较强');
+            else if (scores.solution < 40) improvements.push('问题解决思路需要更加系统化');
+            
+            if (scores.control > 60) strengths.push('情绪控制得当，对话节奏把控良好');
+            else if (scores.control < 40) improvements.push('需要更好地控制对话氛围，避免情绪升级');
+            
+            if (scores.trust > 60) strengths.push('建立了较好的信任关系');
+            else if (scores.trust < 40) improvements.push('信任建立不足，需要更多真诚沟通');
+            
+            if (scores.growth > 60) strengths.push('关注员工成长，引导积极改变');
+            else if (scores.growth < 40) improvements.push('较少关注员工的长期发展');
+            
+            comment.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--success);">✅ 优点</strong>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; color: var(--gray-600);">
+                        ${strengths.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                </div>
+                <div>
+                    <strong style="color: var(--warning);">💡 改进建议</strong>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; color: var(--gray-600);">
+                        ${improvements.map(i => `<li>${i}</li>`).join('')}
+                        ${improvements.length === 0 ? '<li>整体表现良好，继续保持！</li>' : ''}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        // 保存统计
+        function saveStats(score) {
+            let stats = JSON.parse(localStorage.getItem('trainingStats') || '{"total": 0, "scores": []}');
+            stats.total++;
+            stats.scores.push(score);
+            
+            if (stats.scores.length > 10) stats.scores = stats.scores.slice(-10);
+            
+            localStorage.setItem('trainingStats', JSON.stringify(stats));
+            loadStats();
+        }
+        
+        // 加载统计
+        function loadStats() {
+            const stats = JSON.parse(localStorage.getItem('trainingStats') || '{"total": 0, "scores": []}');
+            document.getElementById('totalSessions').textContent = stats.total;
+            
+            if (stats.scores.length > 0) {
+                const avg = Math.round(stats.scores.reduce((a, b) => a + b, 0) / stats.scores.length);
+                document.getElementById('avgScore').textContent = avg;
+            }
+        }
+        
+        // 退出模拟返回首页
+        function exitSimulation() {
+            if (confirm('确定要退出当前训练吗？进度将不会保存。')) {
+                clearInterval(timerInterval);
+                document.getElementById('simulator').classList.remove('active');
+                document.getElementById('sceneSelection').classList.remove('hidden');
+            }
+        }
+
+        // 完成训练 → 进入复盘
+        function finishTraining() {
+            clearInterval(timerInterval);
+
+            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+            const avgScore = Math.round(totalScore / 5);
+
+            let badge = '优秀';
+            if (avgScore < 50) badge = '需改进';
+            else if (avgScore < 70) badge = '良好';
+
+            document.getElementById('simulator').classList.remove('active');
+            document.getElementById('debrief').classList.add('active');
+
+            document.getElementById('finalScore').textContent = avgScore;
+            document.getElementById('finalBadge').textContent = badge;
+
+            renderTimeline();
+            renderRadarChart();
+            renderCoachComment(avgScore);
+
+            saveStats(avgScore);
+        }
+        
+        // 返回首页（复盘页）
+        function backToHome() {
+            document.getElementById('debrief').classList.remove('active');
+            document.getElementById('sceneSelection').classList.remove('hidden');
+        }
+        
+        // 重新开始
+        function restartSimulation() {
+            document.getElementById('debrief').classList.remove('active');
+            startSimulation();
+        }
+        
+        // 初始化
+        init();
+    </script>
+</body>
+</html>
